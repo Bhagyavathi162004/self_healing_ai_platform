@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: change-intel-ui
+  namespace: self-healing-infra
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: change-intel-ui
+  template:
+    metadata:
+      labels:
+        app: change-intel-ui
+    spec:
+      containers:
+        - name: frontend
+          image: change-intel-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5173
+          resources:
+            limits:
+              cpu: "250m"
+              memory: "200Mi"
+            requests:
+              cpu: "50m"
+              memory: "100Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: change-intel-ui
+  namespace: self-healing-infra
+spec:
+  type: NodePort
+  ports:
+    - port: 80
+      targetPort: 5173
+      nodePort: 30080
+  selector:
+    app: change-intel-ui
