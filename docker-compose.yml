@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     container_name: api-gateway
     ports:
-      - "8000:8000"
+      - "8001:8000"
     environment:
       - APP_NAME=Self-Healing AI Infrastructure & Change Intelligence
       - ENV=development
@@ -19,7 +19,7 @@ services:
       resources:
         limits:
           cpus: '0.20'
-          memory: 128M
+          memory: 512M
     restart: unless-stopped
     depends_on:
       - mlflow
@@ -39,7 +39,7 @@ services:
       resources:
         limits:
           cpus: '0.25'
-          memory: 200M
+          memory: 512M
     restart: unless-stopped
 
   frontend:
@@ -50,7 +50,7 @@ services:
     ports:
       - "5173:5173"
     environment:
-      - VITE_API_URL=http://localhost:8000
+      - VITE_API_URL=http://localhost:8001
     volumes:
       - ./frontend:/app
       - /app/node_modules

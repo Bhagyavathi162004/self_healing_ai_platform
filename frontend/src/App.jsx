@@ -5,7 +5,7 @@ import Metrics from './pages/Metrics';
 import Logs from './pages/Logs';
 import Alerts from './pages/Alerts';
 import AnomalyIntelligence from './pages/AnomalyIntelligence';
-import DeploymentImpact from './pages/DeploymentImpact';
+import ChangeIntelligence from './pages/ChangeIntelligence';
 import HealingDashboard from './pages/HealingDashboard';
 import AIOpsAssistant from './pages/AIOpsAssistant';
 
@@ -20,8 +20,8 @@ export default function App() {
         return <Metrics />;
       case 'anomalies':
         return <AnomalyIntelligence />;
-      case 'deployments':
-        return <DeploymentImpact />;
+      case 'changeintel':
+        return <ChangeIntelligence />;
       case 'healing':
         return <HealingDashboard />;
       case 'assistant':

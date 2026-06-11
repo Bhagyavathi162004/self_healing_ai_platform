@@ -112,3 +112,44 @@ export const analyzeDeploymentCommit = async (repo, commit, cpuDrift, memoryDrif
   });
   return response.data;
 };
+
+export const getRecentCommits = async () => {
+  const response = await client.get('/api/v1/recent-commits');
+  return response.data;
+};
+
+export const getCommitDetails = async (hash) => {
+  const response = await client.get(`/api/v1/commit-details/${hash}`);
+  return response.data;
+};
+
+export const getContributors = async () => {
+  const response = await client.get('/api/v1/contributors');
+  return response.data;
+};
+
+export const getDeploymentHistory = async () => {
+  const response = await client.get('/api/v1/deployment-history');
+  return response.data;
+};
+
+export const getChangeHistory = async () => {
+  const response = await client.get('/api/v1/change-history');
+  return response.data;
+};
+
+export const getDeploymentEvents = async () => {
+  const response = await client.get('/api/v1/deployment-events');
+  return response.data;
+};
+
+export const getChangeImpact = async () => {
+  const response = await client.get('/api/v1/change-impact');
+  return response.data;
+};
+
+export const simulateRelease = async (payload) => {
+  const response = await client.post('/api/v1/simulate-release', payload);
+  return response.data;
+};
+

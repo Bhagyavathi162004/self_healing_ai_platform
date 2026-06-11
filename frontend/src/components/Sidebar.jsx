@@ -6,7 +6,7 @@ const menuItems = [
   { id: 'dashboard', name: 'Dashboard', icon: LayoutDashboard },
   { id: 'metrics', name: 'Metrics Explorer', icon: Activity },
   { id: 'anomalies', name: 'AI Anomalies', icon: BrainCircuit },
-  { id: 'deployments', name: 'Deployment Impact', icon: GitBranch },
+  { id: 'changeintel', name: 'Change Intelligence', icon: GitBranch },
   { id: 'healing', name: 'Self-Healing', icon: HeartPulse },
   { id: 'assistant', name: 'AI Ops Assistant', icon: Brain },
   { id: 'logs', name: 'Log Streams', icon: Terminal },

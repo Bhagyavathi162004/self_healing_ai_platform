@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1050" width="100%" height="100%">
+  <!-- Definitions for styles, gradients, markers, and filters -->
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#070A10" />
+    </linearGradient>
+
+    <!-- Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.75" stroke-opacity="0.3" />
+    </pattern>
+
+    <!-- Drop Shadow Filter -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+
+    <!-- Glowing Filters -->
+    <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComponentTransfer in="blur" result="glow1">
+        <feFuncA type="linear" slope="0.4"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glow1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glow-purple" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComponentTransfer in="blur" result="glow1">
+        <feFuncA type="linear" slope="0.4"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glow1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Card Gradients -->
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Arrow Head Markers -->
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#06B6D4" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10B981" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8B5CF6" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3B82F6" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#F97316" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#F43F5E" />
+    </marker>
+  </defs>
+
+  <style>
+    .title { font-family: 'Outfit', 'Inter', -apple-system, sans-serif; font-weight: 800; font-size: 34px; fill: #F8FAFC; letter-spacing: 1px; }
+    .subtitle { font-family: 'Inter', -apple-system, sans-serif; font-weight: 500; font-size: 16px; fill: #64748B; letter-spacing: 0.5px; }
+    .card-title { font-family: 'Outfit', 'Inter', sans-serif; font-weight: 700; font-size: 18px; fill: #F1F5F9; }
+    .card-text { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 12px; fill: #94A3B8; }
+    .card-bold { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; fill: #CBD5E1; }
+    .badge-text { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 10px; fill: #FFFFFF; }
+    .label-text { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 11px; fill: #E2E8F0; }
+    .label-bg { fill: #1E293B; stroke: #475569; stroke-width: 1px; rx: 4px; ry: 4px; }
+    .flow-line { fill: none; stroke-width: 2.5px; stroke-linecap: round; }
+    .flow-line-dashed { fill: none; stroke-dasharray: 6 4; stroke-width: 2px; }
+    .card-border { fill: url(#cardGrad); stroke-width: 1.5px; filter: url(#shadow); rx: 12px; ry: 12px; }
+  </style>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)" />
+  <rect width="100%" height="100%" fill="url(#grid)" />
+
+  <!-- Header Title -->
+  <g transform="translate(0, 0)">
+    <text x="800" y="60" text-anchor="middle" class="title">SELF-HEALING AI PLATFORM ARCHITECTURE</text>
+    <text x="800" y="90" text-anchor="middle" class="subtitle">Infrastructure Observability, Change Intelligence &amp; Autonomous Remediation</text>
+  </g>
+
+  <!-- ==================== CONNECTION LINES ==================== -->
+  
+  <!-- 1. React App to FastAPI Backend -->
+  <path d="M 800 230 L 800 340" class="flow-line" stroke="#06B6D4" marker-end="url(#arrow-cyan)" filter="url(#glow-cyan)" />
+  
+  <!-- 2. FastAPI Backend to Google Gemini AI (Bi-directional) -->
+  <path d="M 975 380 L 1100 380" class="flow-line" stroke="#8B5CF6" marker-end="url(#arrow-purple)" marker-start="url(#arrow-emerald)" filter="url(#glow-purple)" />
+
+  <!-- 3. FastAPI Backend to MLflow Server (Bi-directional) -->
+  <path d="M 625 380 L 500 380" class="flow-line" stroke="#F43F5E" marker-end="url(#arrow-rose)" marker-start="url(#arrow-emerald)" />
+
+  <!-- 4. FastAPI Backend to Kubernetes Cluster -->
+  <path d="M 800 460 L 800 570" class="flow-line" stroke="#10B981" marker-end="url(#arrow-emerald)" />
+
+  <!-- 5. Kubernetes Cluster to Prometheus / Loki (Data Ingest) -->
+  <path d="M 712 690 C 712 730, 525 730, 525 770" class="flow-line" stroke="#3B82F6" marker-end="url(#arrow-blue)" />
+  <path d="M 887 690 C 887 730, 1075 730, 1075 770" class="flow-line" stroke="#3B82F6" marker-end="url(#arrow-blue)" />
+
+  <!-- 6. Node Exporter and cAdvisor to Prometheus -->
+  <path d="M 295 920 C 295 895, 412 895, 412 870" class="flow-line" stroke="#64748B" marker-end="url(#arrow-slate)" />
+  <path d="M 565 920 C 565 895, 637 895, 637 870" class="flow-line" stroke="#64748B" marker-end="url(#arrow-slate)" />
+
+  <!-- 7. Logging Pipelines to Loki -->
+  <path d="M 1075 920 L 1075 870" class="flow-line" stroke="#64748B" marker-end="url(#arrow-slate)" />
+
+  <!-- 8. Loki to Prometheus (Log-based metrics & scrape alerts) -->
+  <path d="M 850 820 L 765 820" class="flow-line" stroke="#F97316" marker-end="url(#arrow-orange)" />
+
+  <!-- 9. FastAPI Querying Prometheus and Loki (Feedback Loops) -->
+  <!-- Dash Prometheus to FastAPI -->
+  <path d="M 350 770 C 350 630, 650 500, 650 430" class="flow-line-dashed" stroke="#F97316" marker-end="url(#arrow-orange)" />
+  <!-- Dash Loki to FastAPI -->
+  <path d="M 1250 770 C 1250 630, 950 500, 950 430" class="flow-line-dashed" stroke="#94A3B8" marker-end="url(#arrow-slate)" />
+
+
+  <!-- ==================== FLOW LABELS ==================== -->
+  
+  <!-- React to FastAPI -->
+  <rect x="690" y="265" width="220" height="24" class="label-bg" />
+  <text x="800" y="281" text-anchor="middle" class="label-text" fill="#06B6D4">Fetch Telemetry &amp; Chat Ops</text>
+
+  <!-- FastAPI to Gemini -->
+  <rect x="990" y="345" width="90" height="20" class="label-bg" stroke="#8B5CF6" />
+  <text x="1035" y="359" text-anchor="middle" class="label-text" fill="#C084FC">RCA Request</text>
+  <rect x="990" y="395" width="90" height="20" class="label-bg" stroke="#10B981" />
+  <text x="1035" y="409" text-anchor="middle" class="label-text" fill="#34D399">Diagnostics</text>
+
+  <!-- FastAPI to MLflow -->
+  <rect x="520" y="368" width="85" height="24" class="label-bg" />
+  <text x="562.5" y="384" text-anchor="middle" class="label-text" fill="#F43F5E">Fetch Models</text>
+
+  <!-- FastAPI to K8s -->
+  <rect x="710" y="500" width="180" height="24" class="label-bg" />
+  <text x="800" y="516" text-anchor="middle" class="label-text" fill="#10B981">Execute Self-Healing</text>
+
+  <!-- Dash Prometheus to FastAPI label -->
+  <rect x="420" y="580" width="120" height="20" class="label-bg" stroke="#F97316" />
+  <text x="480" y="594" text-anchor="middle" class="label-text" fill="#FB923C">Query Metrics</text>
+
+  <!-- Dash Loki to FastAPI label -->
+  <rect x="1100" y="580" width="110" height="20" class="label-bg" stroke="#94A3B8" />
+  <text x="1155" y="594" text-anchor="middle" class="label-text" fill="#CBD5E1">Query Logs</text>
+
+
+  <!-- ==================== COMPONENTS (CARDS) ==================== -->
+
+  <!-- 1. React Frontend (ChangeIntel UI) -->
+  <g transform="translate(625, 120)">
+    <rect width="350" height="110" class="card-border" stroke="#06B6D4" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#083344" stroke="#06B6D4" stroke-width="1" />
+    <!-- React Icon drawing -->
+    <ellipse cx="30" cy="30" rx="9" ry="3" fill="none" stroke="#00D8FF" stroke-width="1" transform="rotate(30 30 30)" />
+    <ellipse cx="30" cy="30" rx="9" ry="3" fill="none" stroke="#00D8FF" stroke-width="1" transform="rotate(90 30 30)" />
+    <ellipse cx="30" cy="30" rx="9" ry="3" fill="none" stroke="#00D8FF" stroke-width="1" transform="rotate(150 30 30)" />
+    <circle cx="30" cy="30" r="1.5" fill="#00D8FF" />
+    
+    <text x="60" y="32" class="card-title">Frontend Dashboard</text>
+    <text x="60" y="47" class="card-bold">ChangeIntel UI (Vite + React)</text>
+    <text x="15" y="75" class="card-text">Live telemetry graphs, self-healing activity timeline,</text>
+    <text x="15" y="90" class="card-text">and Gemini AI-powered terminal interactive chat interface.</text>
+    
+    <!-- Port Badge -->
+    <rect x="270" y="15" width="65" height="18" rx="4" fill="#0891B2" />
+    <text x="302.5" y="27" text-anchor="middle" class="badge-text">PORT 80/5173</text>
+  </g>
+
+  <!-- 2. FastAPI Backend -->
+  <g transform="translate(625, 340)">
+    <rect width="350" height="120" class="card-border" stroke="#10B981" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#022C22" stroke="#10B981" stroke-width="1" />
+    <!-- Python/FastAPI Abstract Icon -->
+    <path d="M 25 22 L 35 22 L 35 27 L 30 27 L 30 33 L 25 33 Z" fill="#10B981" />
+    <path d="M 35 38 L 25 38 L 25 33 L 30 33 L 30 27 L 35 27 Z" fill="#009688" />
+    
+    <text x="60" y="32" class="card-title">Orchestrator Backend</text>
+    <text x="60" y="47" class="card-bold">FastAPI Self-Healing API</text>
+    <text x="15" y="75" class="card-text">Calculates metrics, triggers recovery workflows (pod recycles),</text>
+    <text x="15" y="90" class="card-text">interfaces with Gemini API, sends Discord/Webhook alerts.</text>
+    <text x="15" y="105" class="card-text">Optimized with strict resource limits for 8GB RAM host.</text>
+    
+    <!-- Port Badge -->
+    <rect x="280" y="15" width="55" height="18" rx="4" fill="#059669" />
+    <text x="307.5" y="27" text-anchor="middle" class="badge-text">PORT 8000</text>
+  </g>
+
+  <!-- 3. MLflow Server -->
+  <g transform="translate(120, 340)">
+    <rect width="380" height="120" class="card-border" stroke="#F43F5E" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#4C0519" stroke="#F43F5E" stroke-width="1" />
+    <!-- ML Icon -->
+    <circle cx="23" cy="30" r="2.5" fill="#F43F5E" />
+    <circle cx="37" cy="22" r="2.5" fill="#F43F5E" />
+    <circle cx="37" cy="38" r="2.5" fill="#F43F5E" />
+    <line x1="23" y1="30" x2="37" y2="22" stroke="#F43F5E" stroke-width="1.5" />
+    <line x1="23" y1="30" x2="37" y2="38" stroke="#F43F5E" stroke-width="1.5" />
+
+    <text x="60" y="32" class="card-title">Model Registry</text>
+    <text x="60" y="47" class="card-bold">MLflow Tracking Server</text>
+    <text x="15" y="75" class="card-text">Logs models &amp; anomaly detection thresholds.</text>
+    <text x="15" y="90" class="card-text">Used by backend to analyze CPU/RAM trends and flag</text>
+    <text x="15" y="105" class="card-text">unexpected behavior before failures trigger outages.</text>
+
+    <!-- Port Badge -->
+    <rect x="310" y="15" width="55" height="18" rx="4" fill="#E11D48" />
+    <text x="337.5" y="27" text-anchor="middle" class="badge-text">PORT 5000</text>
+  </g>
+
+  <!-- 4. Google Gemini AI -->
+  <g transform="translate(1100, 340)">
+    <rect width="380" height="120" class="card-border" stroke="#8B5CF6" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#2E1065" stroke="#8B5CF6" stroke-width="1" />
+    <!-- Gemini Sparkle Icon -->
+    <path d="M 30 18 C 30 25, 30 25, 37 25 C 30 25, 30 25, 30 32 C 30 25, 30 25, 23 25 C 30 25, 30 25, 30 18 Z" fill="#C084FC" />
+    <path d="M 35 29 C 35 32, 35 32, 38 32 C 35 32, 35 32, 35 35 C 35 32, 35 32, 32 32 C 35 32, 35 32, 35 29 Z" fill="#A78BFA" />
+
+    <text x="60" y="32" class="card-title">AI Diagnostics Engine</text>
+    <text x="60" y="47" class="card-bold">Google Gemini AI</text>
+    <text x="15" y="75" class="card-text">Receives multi-source log context and metrics from FastAPI.</text>
+    <text x="15" y="90" class="card-text">Generates detailed Root Cause Analysis (RCA), executes</text>
+    <text x="15" y="105" class="card-text">conversational troubleshooting, and plans fix payloads.</text>
+
+    <!-- API Badge -->
+    <rect x="305" y="15" width="60" height="18" rx="4" fill="#7C3AED" />
+    <text x="335" y="27" text-anchor="middle" class="badge-text">GEMINI API</text>
+  </g>
+
+  <!-- 5. Kubernetes Cluster -->
+  <g transform="translate(625, 570)">
+    <rect width="350" height="120" class="card-border" stroke="#3B82F6" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#172554" stroke="#3B82F6" stroke-width="1" />
+    <!-- K8s Hexagon Icon -->
+    <path d="M 30 19 L 38 23 L 38 33 L 30 37 L 22 33 L 22 23 Z" fill="none" stroke="#3B82F6" stroke-width="1.5" />
+    <line x1="30" y1="19" x2="30" y2="37" stroke="#3B82F6" stroke-width="1" />
+    <line x1="22" y1="23" x2="38" y2="33" stroke="#3B82F6" stroke-width="1" />
+    <line x1="22" y1="33" x2="38" y2="23" stroke="#3B82F6" stroke-width="1" />
+
+    <text x="60" y="32" class="card-title">Target Infrastructure</text>
+    <text x="60" y="47" class="card-bold">Kubernetes Cluster (Minikube / Prod)</text>
+    <text x="15" y="75" class="card-text">Hosts target microservices. Enforces namespace-isolated</text>
+    <text x="15" y="90" class="card-text">RBAC policies which allow FastAPI to query/recycle pods</text>
+    <text x="15" y="105" class="card-text">safely under strict audit control guidelines.</text>
+
+    <!-- Orchestration Badge -->
+    <rect x="250" y="15" width="85" height="18" rx="4" fill="#2563EB" />
+    <text x="292.5" y="27" text-anchor="middle" class="badge-text">K8S WORKLOAD</text>
+  </g>
+
+  <!-- 6. Prometheus Observability -->
+  <g transform="translate(300, 770)">
+    <rect width="450" height="100" class="card-border" stroke="#F97316" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#431407" stroke="#F97316" stroke-width="1" />
+    <!-- Prometheus Flame/Graph Icon -->
+    <path d="M 23 35 C 23 25, 30 23, 30 18 C 30 23, 37 25, 37 35 Z" fill="#FB923C" />
+    <circle cx="30" cy="30" r="2.5" fill="#431407" />
+
+    <text x="60" y="32" class="card-title">Metrics Engine</text>
+    <text x="60" y="47" class="card-bold">Prometheus Scraper</text>
+    <text x="15" y="75" class="card-text">Periodically scrapes node and container health metrics.</text>
+    <text x="15" y="88" class="card-text">Feeds raw numbers to the FastAPI alert manager and MLflow.</text>
+
+    <!-- Port Badge -->
+    <rect x="380" y="15" width="55" height="18" rx="4" fill="#EA580C" />
+    <text x="407.5" y="27" text-anchor="middle" class="badge-text">PORT 9090</text>
+  </g>
+
+  <!-- 7. Loki Observability -->
+  <g transform="translate(850, 770)">
+    <rect width="450" height="100" class="card-border" stroke="#94A3B8" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#0F172A" stroke="#94A3B8" stroke-width="1" />
+    <!-- Loki Abstract Logo -->
+    <path d="M 23 22 L 37 22 L 37 38 L 23 38 Z" fill="none" stroke="#CBD5E1" stroke-width="1.5" />
+    <line x1="30" y1="22" x2="30" y2="38" stroke="#94A3B8" stroke-width="1" />
+
+    <text x="60" y="32" class="card-title">Log Aggregator</text>
+    <text x="60" y="47" class="card-bold">Grafana Loki Engine</text>
+    <text x="15" y="75" class="card-text">Ingests consolidated console streams from Pod stdout pipelines.</text>
+    <text x="15" y="88" class="card-text">Provides search indices queried during Root Cause Diagnostics.</text>
+
+    <!-- Port Badge -->
+    <rect x="380" y="15" width="55" height="18" rx="4" fill="#475569" />
+    <text x="407.5" y="27" text-anchor="middle" class="badge-text">PORT 3100</text>
+  </g>
+
+  <!-- 8. Node Exporter -->
+  <g transform="translate(180, 920)">
+    <rect width="230" height="75" class="card-border" stroke="#64748B" />
+    <text x="15" y="30" class="card-bold">Node Exporter</text>
+    <text x="15" y="48" class="card-text">Taps host RAM, CPU, I/O,</text>
+    <text x="15" y="60" class="card-text">disk storage &amp; network layers.</text>
+    <rect x="160" y="12" width="55" height="16" rx="3" fill="#475569" />
+    <text x="187.5" y="23" text-anchor="middle" class="badge-text">PORT 9100</text>
+  </g>
+
+  <!-- 9. cAdvisor -->
+  <g transform="translate(450, 920)">
+    <rect width="230" height="75" class="card-border" stroke="#64748B" />
+    <text x="15" y="30" class="card-bold">cAdvisor (Docker)</text>
+    <text x="15" y="48" class="card-text">Taps docker daemon for runtime</text>
+    <text x="15" y="60" class="card-text">container resource footprints.</text>
+    <rect x="160" y="12" width="55" height="16" rx="3" fill="#475569" />
+    <text x="187.5" y="23" text-anchor="middle" class="badge-text">PORT 8088</text>
+  </g>
+
+  <!-- 10. Logging Pipelines -->
+  <g transform="translate(950, 920)">
+    <rect width="250" height="75" class="card-border" stroke="#64748B" />
+    <text x="15" y="30" class="card-bold">Container Stdout</text>
+    <text x="15" y="48" class="card-text">Logging pipelines forward pods'</text>
+    <text x="15" y="60" class="card-text">standard output/error streams.</text>
+    <rect x="180" y="12" width="55" height="16" rx="3" fill="#475569" />
+    <text x="207.5" y="23" text-anchor="middle" class="badge-text">STDOUT</text>
+  </g>
+</svg>

@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="100%" height="100%">
+  <!-- Definitions for gradients, filters, and markers -->
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#070A10" />
+    </linearGradient>
+
+    <!-- Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.75" stroke-opacity="0.3" />
+    </pattern>
+
+    <!-- Drop Shadows -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+
+    <!-- Glowing Lines -->
+    <filter id="glow-emerald" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComponentTransfer in="blur" result="glow1">
+        <feFuncA type="linear" slope="0.4"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glow1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComponentTransfer in="blur" result="glow1">
+        <feFuncA type="linear" slope="0.4"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glow1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Card Backgrounds -->
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Arrow Head Markers -->
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10B981" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#06B6D4" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3B82F6" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <style>
+    .title { font-family: 'Outfit', 'Inter', sans-serif; font-weight: 800; font-size: 32px; fill: #F8FAFC; letter-spacing: 1px; }
+    .subtitle { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 16px; fill: #64748B; letter-spacing: 0.5px; }
+    .job-title { font-family: 'Outfit', 'Inter', sans-serif; font-weight: 700; font-size: 18px; fill: #F1F5F9; }
+    .job-meta { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 11px; fill: #94A3B8; }
+    .step-title { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 13px; fill: #E2E8F0; }
+    .step-cmd { font-family: 'Courier New', monospace; font-weight: bold; font-size: 11px; fill: #A7F3D0; }
+    .step-cmd-cyan { font-family: 'Courier New', monospace; font-weight: bold; font-size: 11px; fill: #CFFAFE; }
+    .step-cmd-blue { font-family: 'Courier New', monospace; font-weight: bold; font-size: 11px; fill: #DBEAFE; }
+    .badge-text { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 10px; fill: #FFFFFF; }
+    .connector-text { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 11px; fill: #E2E8F0; }
+    .label-bg { fill: #1E293B; stroke: #475569; stroke-width: 1px; rx: 4px; ry: 4px; }
+    .flow-line { fill: none; stroke-width: 3px; stroke-linecap: round; }
+    .job-border { fill: url(#cardGrad); stroke-width: 2px; filter: url(#shadow); rx: 16px; ry: 16px; }
+    .step-card { fill: #1E293B; fill-opacity: 0.6; stroke: #334155; stroke-width: 1px; rx: 8px; ry: 8px; }
+  </style>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)" />
+  <rect width="100%" height="100%" fill="url(#grid)" />
+
+  <!-- Header Title -->
+  <g transform="translate(0, 0)">
+    <text x="800" y="60" text-anchor="middle" class="title">GITHUB ACTIONS CI/CD PIPELINE WORKFLOW</text>
+    <text x="800" y="90" text-anchor="middle" class="subtitle">Automated Code Quality Verification, Docker Containerization &amp; Kubernetes Rollout</text>
+  </g>
+
+  <!-- ==================== FLOW CONNECTOR LINES ==================== -->
+  
+  <!-- Trigger to Job 1 -->
+  <path d="M 230 400 L 290 400" class="flow-line" stroke="#10B981" marker-end="url(#arrow-emerald)" filter="url(#glow-emerald)" />
+
+  <!-- Job 1 to Job 2 -->
+  <path d="M 640 400 L 700 400" class="flow-line" stroke="#06B6D4" marker-end="url(#arrow-cyan)" filter="url(#glow-cyan)" />
+
+  <!-- Job 2 to Job 3 -->
+  <path d="M 1050 400 L 1110 400" class="flow-line" stroke="#3B82F6" marker-end="url(#arrow-blue)" />
+
+
+  <!-- ==================== STAGE LABELS / TRANSITIONS ==================== -->
+  
+  <!-- Needs metadata labels -->
+  <rect x="645" y="388" width="50" height="24" class="label-bg" stroke="#06B6D4" />
+  <text x="670" y="404" text-anchor="middle" class="badge-text" fill="#06B6D4">NEEDS</text>
+
+  <rect x="1055" y="388" width="50" height="24" class="label-bg" stroke="#3B82F6" />
+  <text x="1080" y="404" text-anchor="middle" class="badge-text" fill="#3B82F6">NEEDS</text>
+
+
+  <!-- ==================== TRIGGER CARD ==================== -->
+  <g transform="translate(50, 270)">
+    <rect width="180" height="260" class="job-border" stroke="#94A3B8" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1" />
+    <!-- Git Branch Icon -->
+    <circle cx="25" cy="30" r="3" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="35" cy="22" r="3" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <line x1="25" y1="30" x2="35" y2="22" stroke="#FFFFFF" stroke-width="1.5"/>
+    <path d="M 25 33 L 25 38" stroke="#FFFFFF" stroke-width="1.5"/>
+    
+    <text x="55" y="30" class="job-title" font-size="16">Trigger Filter</text>
+    <text x="55" y="43" class="job-meta">GitHub Events</text>
+
+    <!-- Step Items inside Trigger -->
+    <g transform="translate(15, 65)">
+      <rect width="150" height="50" class="step-card" />
+      <text x="10" y="22" class="step-title">Code Push</text>
+      <text x="10" y="38" class="step-cmd" fill="#94A3B8">branches: [ main ]</text>
+    </g>
+
+    <g transform="translate(15, 125)">
+      <rect width="150" height="50" class="step-card" />
+      <text x="10" y="22" class="step-title">Pull Request</text>
+      <text x="10" y="38" class="step-cmd" fill="#94A3B8">branches: [ main ]</text>
+    </g>
+
+    <g transform="translate(15, 185)">
+      <rect width="150" height="60" class="step-card" />
+      <text x="10" y="22" class="step-title">Target Environment</text>
+      <text x="10" y="38" class="badge-text" fill="#94A3B8">Host OS: ubuntu-latest</text>
+      <text x="10" y="50" class="badge-text" fill="#E2E8F0">Runner VM Mode</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== JOB 1: LINT AND TEST ==================== -->
+  <g transform="translate(300, 160)">
+    <rect width="340" height="480" class="job-border" stroke="#10B981" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#022C22" stroke="#10B981" stroke-width="1" />
+    <!-- Python Icon shape -->
+    <path d="M 23 23 L 30 23 C 33 23 33 27 30 27 L 27 27 L 27 35" fill="none" stroke="#10B981" stroke-width="1.5" />
+    <path d="M 37 37 L 30 37 C 27 37 27 33 30 33 L 33 33 L 33 25" fill="none" stroke="#34D399" stroke-width="1.5" />
+
+    <text x="55" y="30" class="job-title">Lint &amp; Test</text>
+    <text x="55" y="43" class="job-meta">Job: lint-and-test • Runner: Ubuntu</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(15, 65)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#047857" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">1</text>
+      <text x="35" y="23" class="step-title">Checkout Source Code</text>
+      <text x="15" y="48" class="step-cmd">uses: actions/checkout@v4</text>
+      <text x="15" y="65" class="card-text">Clones the git repository onto runner host workspace.</text>
+    </g>
+
+    <!-- Step 2 -->
+    <g transform="translate(15, 165)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#047857" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">2</text>
+      <text x="35" y="23" class="step-title">Set up Python Runtime</text>
+      <text x="15" y="48" class="step-cmd">uses: actions/setup-python@v5 (3.11)</text>
+      <text x="15" y="65" class="card-text">Configures Python virtual environment on local runner.</text>
+    </g>
+
+    <!-- Step 3 -->
+    <g transform="translate(15, 265)">
+      <rect width="310" height="95" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#047857" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">3</text>
+      <text x="35" y="23" class="step-title">Install Python Dependencies</text>
+      <text x="15" y="48" class="step-cmd">pip install flake8 -r requirements.txt</text>
+      <text x="15" y="68" class="card-text">Installs FastAPI dependencies and static analysis engine</text>
+      <text x="15" y="82" class="card-text">in the sandbox runtime environment.</text>
+    </g>
+
+    <!-- Step 4 -->
+    <g transform="translate(15, 375)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#047857" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">4</text>
+      <text x="35" y="23" class="step-title">Lint Backend Workload</text>
+      <text x="15" y="48" class="step-cmd">flake8 backend --select=E9,F63,F7,F82</text>
+      <text x="15" y="65" class="card-text">Runs static syntax validation checks to catch compile issues.</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== JOB 2: BUILD IMAGES ==================== -->
+  <g transform="translate(710, 160)">
+    <rect width="340" height="480" class="job-border" stroke="#06B6D4" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#083344" stroke="#06B6D4" stroke-width="1" />
+    <!-- Docker Icon -->
+    <rect x="22" y="28" width="6" height="6" fill="#06B6D4" />
+    <rect x="30" y="28" width="6" height="6" fill="#06B6D4" />
+    <rect x="26" y="21" width="6" height="6" fill="#06B6D4" />
+    <path d="M 20 35 L 40 35 C 38 38 22 38 20 35 Z" fill="#00D8FF" />
+
+    <text x="55" y="30" class="job-title">Build &amp; Package</text>
+    <text x="55" y="43" class="job-meta">Job: build-images • Needs: Lint &amp; Test</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(15, 65)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#0E7490" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">1</text>
+      <text x="35" y="23" class="step-title">Checkout Source Code</text>
+      <text x="15" y="48" class="step-cmd-cyan">uses: actions/checkout@v4</text>
+      <text x="15" y="65" class="card-text">Reloads source tree to ensure isolated container context.</text>
+    </g>
+
+    <!-- Step 2 -->
+    <g transform="translate(15, 165)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#0E7490" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">2</text>
+      <text x="35" y="23" class="step-title">Configure Docker Buildx</text>
+      <text x="15" y="48" class="step-cmd-cyan">uses: docker/setup-buildx-action@v3</text>
+      <text x="15" y="65" class="card-text">Sets up multi-platform builder for optimized compilation.</text>
+    </g>
+
+    <!-- Step 3 -->
+    <g transform="translate(15, 265)">
+      <rect width="310" height="95" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#0E7490" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">3</text>
+      <text x="35" y="23" class="step-title">Build Backend Workload</text>
+      <text x="15" y="48" class="step-cmd-cyan">tags: change-intel-backend:latest</text>
+      <text x="15" y="68" class="card-text">Compiles local container using backend/Dockerfile</text>
+      <text x="15" y="82" class="card-text">and caches build layers locally.</text>
+    </g>
+
+    <!-- Step 4 -->
+    <g transform="translate(15, 375)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#0E7490" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">4</text>
+      <text x="35" y="23" class="step-title">Build Nginx Frontend</text>
+      <text x="15" y="48" class="step-cmd-cyan">tags: change-intel-frontend:latest</text>
+      <text x="15" y="65" class="card-text">Compiles production bundle using frontend/Dockerfile.prod.</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== JOB 3: K8S ROLLOUT ==================== -->
+  <g transform="translate(1120, 160)">
+    <rect width="340" height="480" class="job-border" stroke="#3B82F6" />
+    <rect x="15" y="15" width="30" height="30" rx="6" fill="#172554" stroke="#3B82F6" stroke-width="1" />
+    <!-- K8s Icon -->
+    <path d="M 30 20 L 37 24 L 37 32 L 30 36 L 23 32 L 23 24 Z" fill="none" stroke="#3B82F6" stroke-width="1.5" />
+    <circle cx="30" cy="28" r="1.5" fill="#3B82F6" />
+
+    <text x="55" y="30" class="job-title">Cluster Rollout</text>
+    <text x="55" y="43" class="job-meta">Job: k8s-rollout • Needs: Build Images</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(15, 65)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#1D4ED8" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">1</text>
+      <text x="35" y="23" class="step-title">Inject Kubeconfig Context</text>
+      <text x="15" y="48" class="step-cmd-blue">decode secrets.KUBECONFIG_DATA</text>
+      <text x="15" y="65" class="card-text">Parses Base64 payload, authenticating GHA to target API.</text>
+    </g>
+
+    <!-- Step 2 -->
+    <g transform="translate(15, 165)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#1D4ED8" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">2</text>
+      <text x="35" y="23" class="step-title">Dry-Run Manifest Validation</text>
+      <text x="15" y="48" class="step-cmd-blue">kubectl apply --dry-run=client -f k8s/</text>
+      <text x="15" y="65" class="card-text">Checks syntax schema &amp; structure without changing state.</text>
+    </g>
+
+    <!-- Step 3 -->
+    <g transform="translate(15, 265)">
+      <rect width="310" height="95" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#1D4ED8" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">3</text>
+      <text x="35" y="23" class="step-title">Deploy Target Manifests</text>
+      <text x="15" y="48" class="step-cmd-blue">kubectl apply -f k8s/ (and secrets)</text>
+      <text x="15" y="68" class="card-text">Applies K8s namespace, deployment configs, services,</text>
+      <text x="15" y="82" class="card-text">secrets, and monitoring nodes.</text>
+    </g>
+
+    <!-- Step 4 -->
+    <g transform="translate(15, 375)">
+      <rect width="310" height="85" class="step-card" />
+      <circle cx="20" cy="20" r="8" fill="#1D4ED8" />
+      <text x="20" y="23" text-anchor="middle" class="badge-text">4</text>
+      <text x="35" y="23" class="step-title">Verify Deployment Rollouts</text>
+      <text x="15" y="48" class="step-cmd-blue">kubectl rollout status --timeout=90s</text>
+      <text x="15" y="65" class="card-text">Verifies api-gateway and UI are healthy in namespace.</text>
+    </g>
+  </g>
+
+  <!-- Secrets indicator block -->
+  <g transform="translate(1120, 660)">
+    <rect width="340" height="85" rx="8" ry="8" fill="#131B2E" stroke="#1E293B" stroke-width="1.5" />
+    <text x="15" y="25" font-family="'Inter', sans-serif" font-weight="700" font-size="12" fill="#E2E8F0">Required GitHub Secrets:</text>
+    <text x="15" y="48" font-family="'Courier New', monospace" font-size="11" fill="#F43F5E">• KUBECONFIG_DATA (Encoded base64)</text>
+    <text x="15" y="65" font-family="'Courier New', monospace" font-size="11" fill="#94A3B8">• GEMINI_API_KEY, DISCORD_WEBHOOK_URL</text>
+  </g>
+</svg>
